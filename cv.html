@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Alok Srivastava — CV (Matrix)</title>
+
+<!-- Fonts & Icons -->
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+<style>
+  :root{
+    --bg-black: #000000;
+    --neon: #00ff41;
+    --muted: rgba(0,255,65,0.65);
+    --panel: rgba(0,0,0,0.6);
+    --glass: rgba(0,0,0,0.45);
+    --accent: #00b33c;
+    --print-bg: #f7f7fb;
+    --print-card: #ffffff;
+    --print-text:#0b0b12;
+  }
+
+  /* Reset + base */
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    font-family: Inter, "Share Tech Mono", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    background: var(--bg-black);
+    color: var(--neon);
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+  }
+
+  /* Matrix Canvas */
+  #matrixRain{
+    position:fixed;
+    inset:0;
+    z-index:0;
+    display:block;
+    width:100%;
+    height:100%;
+    background:black;
+  }
+
+  /* Scanline overlay */
+  .scanlines {
+    pointer-events:none;
+    position:fixed;
+    inset:0;
+    z-index:1;
+    background: repeating-linear-gradient(
+      180deg,
+      rgba(0,0,0,0) 0px,
+      rgba(0,0,0,0.03) 1px,
+      transparent 2px
+    );
+    mix-blend-mode:overlay;
+    opacity:0.9;
+  }
+
+  /* Frame container */
+  .wrap {
+    position:relative;
+    z-index:2;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:48px;
+    gap:24px;
+  }
+
+  .cv {
+    width:980px;
+    max-width:100%;
+    display:grid;
+    grid-template-columns: 1fr 360px;
+    border-radius:12px;
+    overflow:hidden;
+    background: linear-gradient(180deg, rgba(0,0,0,0.55), rgba(0,0,0,0.65));
+    border: 1px solid rgba(0,255,65,0.06);
+    box-shadow: 0 10px 40px rgba(0,0,0,0.6), 0 0 40px rgba(0,255,65,0.04) inset;
+    backdrop-filter: blur(6px);
+  }
+
+  /* Left/Main panel */
+  .main {
+    padding:36px 44px;
+    border-right: 1px solid rgba(0,255,65,0.04);
+  }
+
+  header .name {
+    font-family: "Share Tech Mono", monospace;
+    font-size:32px;
+    font-weight:700;
+    letter-spacing:1px;
+    color: var(--neon);
+    text-shadow: 0 0 12px rgba(0,255,65,0.18);
+    margin-bottom:6px;
+  }
+
+  header .title{
+    color: var(--muted);
+    font-weight:600;
+    font-size:13px;
+    margin-bottom:12px;
+    letter-spacing:1px;
+  }
+
+  .summary {
+    color: rgba(0,255,65,0.65);
+    line-height:1.55;
+    font-size:15px;
+    margin-top:8px;
+  }
+
+  /* Glitch heading style */
+  .section-title {
+    font-family: "Share Tech Mono", monospace;
+    font-size:13px;
+    text-transform:uppercase;
+    letter-spacing:1.4px;
+    margin:22px 0 12px 0;
+    position:relative;
+    color:var(--neon);
+  }
+  .section-title::after{
+    content:"";
+    position:absolute;
+    left:0; right:0; bottom:-10px;
+    height:1px;
+    background: linear-gradient(90deg, transparent, rgba(0,255,65,0.12), transparent);
+  }
+
+  /* jobs & projects */
+  .job { margin-bottom:14px; padding:10px; border-radius:8px; position:relative; }
+  .job .role { font-weight:700; color:var(--neon); font-size:15px; }
+  .job .company { color: var(--muted); font-size:13px; margin-top:6px; }
+  .job p { color: rgba(0,255,65,0.6); margin-top:8px; font-size:14px; line-height:1.45; }
+
+  .project { padding:12px; border-radius:10px; border:1px solid rgba(0,255,65,0.06); background: linear-gradient(180deg, rgba(0,0,0,0.24), rgba(0,0,0,0.18)); }
+
+  /* Right/side panel */
+  .side {
+    padding:26px;
+    background: linear-gradient(180deg, rgba(0,0,0,0.18), rgba(0,0,0,0.10));
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+  }
+
+  .contact-row { display:flex; gap:10px; align-items:center; font-size:14px; color:var(--muted); }
+  .contact-row i { color:var(--neon); width:18px; text-align:center; }
+
+  .skills { display:flex; gap:8px; flex-wrap:wrap; margin-top:8px; }
+  .chip {
+    background: rgba(0,255,65,0.05);
+    padding:8px 10px;
+    border-radius:6px;
+    font-size:13px;
+    color:var(--neon);
+    border: 1px solid rgba(0,255,65,0.06);
+  }
+
+  /* Buttons */
+  .download-btn, .home-btn {
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    padding:10px 14px;
+    border-radius:8px;
+    border:1px solid rgba(0,255,65,0.08);
+    background: linear-gradient(180deg, rgba(0,255,65,0.06), rgba(0,255,65,0.03));
+    color:var(--neon);
+    text-decoration:none;
+    font-weight:600;
+    transition: all .18s ease;
+  }
+  .download-btn:hover, .home-btn:hover{
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(0,255,65,0.06), 0 0 18px rgba(0,255,65,0.08);
+    background: linear-gradient(180deg, rgba(0,255,65,0.09), rgba(0,255,65,0.04));
+  }
+
+  .home-btn { justify-content:center; background:transparent; border:1px dashed rgba(0,255,65,0.06); }
+
+  /* Footer */
+  .footer { color: rgba(0,255,65,0.32); font-size:13px; text-align:center; margin-top:18px; }
+
+  /* small screens */
+  @media (max-width:900px){
+    .cv { grid-template-columns: 1fr; }
+    .main{ padding:28px; }
+    .side{ padding:20px; order:2; border-top:1px solid rgba(0,255,65,0.03) }
+  }
+
+  /* PRINT fallback: convert to readable white CV for printing */
+  @media print {
+    body{ background: var(--print-bg); color: var(--print-text); -webkit-print-color-adjust:exact; }
+    #matrixRain, .scanlines { display:none !important; }
+    .wrap { padding:0; }
+    .cv { box-shadow:none; background:var(--print-card); color:var(--print-text); grid-template-columns:1fr; border:none; }
+    .side{ border-top:1px solid #eee; }
+    .download-btn, .home-btn { display:none; }
+    .section-title{ color: #222; }
+  }
+
+  /* Tiny visual glitch animation for headings */
+  .glitch {
+    position:relative;
+    display:inline-block;
+    color:var(--neon);
+    text-shadow: 0 0 8px rgba(0,255,65,0.2);
+  }
+  .glitch::before, .glitch::after{
+    content: attr(data-text);
+    position:absolute;
+    left:0;
+    top:0;
+    width:100%;
+    overflow:hidden;
+    clip: rect(0,900px,0,0);
+    opacity:0.7;
+    animation: glitch-anim 2.2s infinite linear;
+  }
+  .glitch::before { left:2px; text-shadow:-2px 0 rgba(0,180,60,0.6); animation-delay:0.1s; }
+  .glitch::after { left:-2px; text-shadow:2px 0 rgba(0,180,60,0.5); animation-delay:0.2s; }
+
+  @keyframes glitch-anim {
+    0% { clip: rect(0,9999px,0,0); transform:translate(0);}
+    10% { clip: rect(10px,9999px,60px,0); transform:translate(-1px,-1px);}
+    20% { clip: rect(50px,9999px,110px,0); transform:translate(1px,2px);}
+    30% { clip: rect(30px,9999px,80px,0); transform:translate(0,-1px);}
+    40% { clip: rect(70px,9999px,140px,0); transform:translate(-1px,1px);}
+    50% { clip: rect(10px,9999px,50px,0); transform:translate(1px,-1px);}
+    60% { clip: rect(0,9999px,0,0); transform:translate(0); }
+    100% { clip: rect(0,9999px,0,0); transform:translate(0); }
+  }
+</style>
+</head>
+<body>
+
+<!-- MATRIX CANVAS -->
+<canvas id="matrixRain" aria-hidden="true"></canvas>
+<div class="scanlines" aria-hidden="true"></div>
+
+<!-- Page content -->
+<div class="wrap" role="main">
+  <article class="cv" role="article" aria-label="Resume — Alok Srivastava">
+    <section class="main">
+      <header>
+        <div class="name">ALOK SRIVASTAVA</div>
+        <div class="title">Front-End Web Developer • Hacker Theme</div>
+        <p class="summary">Creative front-end developer with 4+ years building responsive, accessible, and maintainable web interfaces. Skilled in React, modern JavaScript, and building delightful user experiences — now presented in a Matrix-inspired UI.</p>
+      </header>
+
+      <div class="section">
+        <div class="section-title"><span class="glitch" data-text="Experience">Experience</span></div>
+
+        <div class="job">
+          <div class="role">Front-End Developer</div>
+          <div class="company">BrightWave Studio · Jan 2022 - Present</div>
+          <p>Built a component library with React & Storybook, improved developer velocity, migrated legacy code to modern architecture and implemented accessibility & theming.</p>
+        </div>
+
+        <div class="job">
+          <div class="role">Web Developer</div>
+          <div class="company">Pixel Forge · Jun 2020 - Dec 2021</div>
+          <p>Developed responsive e-commerce pages, optimized images and performance; reduced page weight & improved Core Web Vitals.</p>
+        </div>
+
+        <div class="job">
+          <div class="role">Junior Front-End Developer (Intern)</div>
+          <div class="company">Studio Nova · Jan 2019 - May 2020</div>
+          <p>Created landing pages, performed QA & accessibility audits, and collaborated on design hand-offs.</p>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title"><span class="glitch" data-text="Projects">Projects</span></div>
+        <div class="project" style="display:grid;gap:8px;">
+          <div><strong>🌐 Personal Portfolio</strong> — Clean responsive portfolio (HTML/CSS/JS, React)</div>
+          <div><strong>📊 Vote Counter App</strong> — Real-time vote counting app (JS)</div>
+          <div><strong>🕰️ Digital Clock</strong> — Glowing clock with smooth animations (React)</div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title"><span class="glitch" data-text="Summary">Summary</span></div>
+        <p style="color:rgba(0,255,65,0.6)">I design and build beautiful, performant front-end experiences. I love component-driven development, accessibility, and delightful micro-interactions.</p>
+      </div>
+
+      <div class="footer">© <span id="year"></span> Alok Srivastava — Matrix CV</div>
+    </section>
+
+    <aside class="side" aria-label="Contact and skills">
+      <div>
+        <div class="section-title"><span class="glitch" data-text="Contact">Contact</span></div>
+
+        <div class="contact-row"><i>📧</i> <a href="mailto:alokji0015@gmail.com" style="color:var(--neon);text-decoration:none">alokji0015@gmail.com</a></div>
+        <div class="contact-row"><i>🔗</i> <a href="https://www.linkedin.com/in/alok-srivastava-bb7865332" target="_blank" rel="noopener" style="color:var(--neon);text-decoration:none">linkedin.com/in/alok-srivastava</a></div>
+        <div class="contact-row"><i>🐙</i> <a href="https://github.com/alok0015" target="_blank" rel="noopener" style="color:var(--neon);text-decoration:none">github.com/alok0015</a></div>
+      </div>
+
+      <div>
+        <div class="section-title"><span class="glitch" data-text="Skills">Skills</span></div>
+        <div class="skills" aria-hidden="false">
+          <span class="chip">HTML</span>
+          <span class="chip">CSS</span>
+          <span class="chip">JavaScript</span>
+          <span class="chip">React</span>
+          <span class="chip">Tailwind</span>
+          <span class="chip">Python</span>
+          <span class="chip">Git</span>
+          <span class="chip">Figma</span>
+        </div>
+      </div>
+
+      <div>
+        <div class="section-title"><span class="glitch" data-text="Education">Education</span></div>
+        <div style="color:var(--muted);font-size:14px">B.Tech · ABESIT — AKTU University · 2028</div>
+      </div>
+
+      <div>
+        <div class="section-title"><span class="glitch" data-text="Notes">Note</span></div>
+        <p style="color:#ff6666">IT'S A FAKE CV</p>
+      </div>
+
+      <div style="margin-top:6px; display:flex; gap:10px; flex-wrap:wrap;">
+        <a href="cv.pdf" download class="download-btn" aria-label="Download CV as PDF">
+          <i class="fa-solid fa-download"></i> Download CV
+        </a>
+
+        <a href="portfolio2.html" class="home-btn" aria-label="Back to Home">
+          <i class="fa-solid fa-house"></i> Back to Home
+        </a>
+      </div>
+    </aside>
+  </article>
+</div>
+
+<!-- MATRIX JS -->
+<script>
+  // update year
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  /* ---------------------------
+     MATRIX RAIN
+  ----------------------------*/
+  const canvas = document.getElementById('matrixRain');
+  const ctx = canvas.getContext('2d');
+
+  function fitCanvas() {
+    const dpr = window.devicePixelRatio || 1;
+    canvas.width = Math.floor(window.innerWidth * dpr);
+    canvas.height = Math.floor(window.innerHeight * dpr);
+    canvas.style.width = window.innerWidth + 'px';
+    canvas.style.height = window.innerHeight + 'px';
+    ctx.scale(dpr, dpr);
+  }
+  fitCanvas();
+  window.addEventListener('resize', () => {
+    // reset transforms and refit
+    ctx.setTransform(1,0,0,1,0,0);
+    fitCanvas();
+    initColumns();
+  });
+
+  const letters = 'アァカサタナハマヤャラワン0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ@#$%&*+=<>/\\|[]{}()-';
+  const lettersArr = letters.split('');
+  const fontSize = 16;
+  let columns = Math.floor(window.innerWidth / fontSize);
+  let drops = [];
+
+  function initColumns() {
+    columns = Math.floor(window.innerWidth / fontSize);
+    drops = [];
+    for (let i = 0; i < columns; i++) drops[i] = Math.floor(Math.random() * 100);
+  }
+  initColumns();
+
+  function draw() {
+    // translucent BG to create trail
+    ctx.fillStyle = 'rgba(0, 0, 0, 0.06)';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    ctx.font = fontSize + 'px "Share Tech Mono", monospace';
+    for (let i = 0; i < drops.length; i++) {
+      const text = lettersArr[Math.floor(Math.random() * lettersArr.length)];
+      const x = i * fontSize;
+      const y = drops[i] * fontSize;
+
+      // brighter head
+      ctx.fillStyle = '#b8ffbf';
+      ctx.fillText(text, x, y);
+
+      // faint tail: draw some darker chars above
+      ctx.fillStyle = 'rgba(0,255,65,0.14)';
+      ctx.fillText(lettersArr[Math.floor(Math.random() * lettersArr.length)], x, y - 16);
+      ctx.fillStyle = 'rgba(0,255,65,0.08)';
+      ctx.fillText(lettersArr[Math.floor(Math.random() * lettersArr.length)], x, y - 32);
+
+      if (y > window.innerHeight && Math.random() > 0.975) {
+        drops[i] = 0;
+      }
+      drops[i]++;
+    }
+  }
+
+  // cadence
+  let animInterval = setInterval(draw, 40);
+
+
+  const media = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (media.matches) {
+    clearInterval(animInterval);
+    // draw single frame
+    ctx.fillStyle = 'rgba(0,0,0,1)';
+    ctx.fillRect(0,0,canvas.width,canvas.height);
+  }
+
+
+  const buttons = document.querySelectorAll('.download-btn, .home-btn');
+  buttons.forEach(btn => {
+    btn.addEventListener('mouseenter', () => {
+      btn.style.boxShadow = '0 8px 30px rgba(0,255,65,0.08), inset 0 0 12px rgba(0,255,65,0.02)';
+      btn.style.transform = 'translateY(-3px)';
+    });
+    btn.addEventListener('mouseleave', () => {
+      btn.style.boxShadow = '';
+      btn.style.transform = '';
+    });
+  });
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      clearInterval(animInterval);
+    } else {
+      animInterval = setInterval(draw, 40);
+    }
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Matrix Portfolio </title>
+
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+  
+  <canvas id="matrixRain"></canvas>
+
+  <nav class="matrix-nav">
+    <div class="logo">Matrix<span>Portfolio</span></div>
+
+    <div class="nav-links" id="navLinks">
+      <a href="#home">HOME</a>
+      <a href="#about">ABOUT</a>
+      <a href="#projects">PROJECTS</a>
+      <a href="#contact">CONTACT</a>
+    </div>
+
+    <div class="hamburger" id="hamburger">
+      <div></div><div></div><div></div>
+    </div>
+  </nav>
+
+
+ 
+  <section id="home" class="section">
+    <div class="hero-content">
+      <h1 class="glitch-text"><span class="typing"></span></h1>
+      <p class="hero-bio">
+        Developer • Designer • Digital Creator  
+      </p>
+
+      <a href="cv.html" download>
+        <button class="matrix-btn">Download CV</button>
+      </a>
+    </div>
+
+    <img src="aks.jpeg" alt="Profile" class="matrix-profile">
+  </section>
+
+<section id="about" class="section">
+  <h2 class="section-title">ABOUT ME</h2>
+
+  <p class="section-text">
+    I'm a passionate web developer who loves building modern,  
+    clean and highly creative UI experiences.  
+    Tech enthusiast by day, hacker-mode designer by night.
+  </p>
+
+
+  <h3 class="sub-title">CERTIFICATES</h3>
+
+  <div class="cert-grid">
+
+    <div class="cert-card" onclick="openCert('cert1.png')">
+      <img src="a.jpg" class="cert-img">
+      <h4>Python Programming Certificate</h4>
+    </div>
+
+    <div class="cert-card" onclick="openCert('cert2.png')">
+      <img src="ak.jpeg" class="cert-img">
+      <h4>Codechef Certificate</h4>
+    </div>
+
+    <div class="cert-card" onclick="openCert('cert3.png')">
+      <img src="as.jpg" class="cert-img">
+      <h4>AI & Machine Learning Certificate</h4>
+    </div>
+
+  </div>
+</section>
+
+
+<div id="popupViewer" class="popup-viewer" onclick="closeCert()">
+  <img id="popupImg" class="popup-img">
+</div>
+
+
+ <section id="skills">
+        <div class="container">
+            <h2 class="section-title">My Skills</h2>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <div class="skill-icon">{"< >"}</div>
+                    <h3 class="skill-name">HTML</h3>
+                    <p>Semantic markup and modern HTML5 features</p>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon">{ }</div>
+                    <h3 class="skill-name">CSS</h3>
+                    <p>Responsive design, animations, and modern layouts</p>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon">( )</div>
+                    <h3 class="skill-name">JavaScript</h3>
+                    <p>Interactive web applications and dynamic content</p>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon">🐍</div>
+                    <h3 class="skill-name">Python</h3>
+                    <p>Scripting, automation, and backend development</p>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon">🎨</div>
+                    <h3 class="skill-name">UI/UX Basics</h3>
+                    <p>User-centered design principles and prototyping</p>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon">📊</div>
+                    <h3 class="skill-name">Git & GitHub</h3>
+                    <p>Version control and collaborative development</p>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon">💡</div>
+                    <h3 class="skill-name">Creativity</h3>
+                    <p>Innovative thinking and unique problem-solving</p>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon">🗣️</div>
+                    <h3 class="skill-name">Communication</h3>
+                    <p>Clear articulation and effective collaboration</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+  <section id="projects" class="section">
+    <h2 class="section-title">PROJECTS</h2>
+
+    <div class="projects-grid">
+
+      <div class="project-card">
+        <h3>Personal Portfolio</h3>
+        <p>Clean and responsive portfolio showcasing my creative work.</p>
+      </div>
+
+      <div class="project-card">
+        <h3>Vote Counter App</h3>
+        <p>Real-time vote counter with fast UI.</p>
+      </div>
+
+      <div class="project-card">
+        <h3>Digital Clock</h3>
+        <p>Glowing clock with animations.</p>
+      </div>
+
+    </div>
+  </section>
+
+
+  
+  <section id="contact" class="section">
+    <h2 class="section-title">CONTACT</h2>
+
+    <form class="contact-form" onsubmit="event.preventDefault(); alert('Message Sent!');">
+      <input type="text" placeholder="Your Name" required>
+      <input type="email" placeholder="Your Email" required>
+      <input type="email" placeholder="addresh" required>
+      <textarea rows="5" placeholder="Your Message" required></textarea>
+
+      <button type="submit" class="matrix-btn">SEND</button>
+    </form>
+
+    <div class="socials">
+      <a href="https://github.com/alok0015" target="_blank"><i class="fab fa-github"></i></a>
+      <a href="https://www.linkedin.com/in/alok-srivastava-bb7865332" target="_blank"><i class="fab fa-linkedin"></i></a>
+      <a href="https://www.instagram.com/aloksrivastav.02" target="_blank"><i class="fab fa-instagram"></i></a>
+      <a href="mailto:alokji0015@gmail.com"><i class="fa-solid fa-envelope"></i></a>
+    </div>
+  </section>
+
+  <footer class="footer">© 2025 ALOK | MATRIX PORTFOLIO</footer>
+  <script src="matrix.js"></script>
+
+</body>
+</html>
