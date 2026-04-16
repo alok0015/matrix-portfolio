@@ -1,0 +1,25 @@
+{
+  "name": "matrix-portfolio",
+  "version": "1.0.0",
+  "description": "",
+  "main": "matrix.js",
+  "scripts": {
+    "dev": "http-server -p 8080",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/alok0015/matrix-portfolio.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/alok0015/matrix-portfolio/issues"
+  },
+  "homepage": "https://github.com/alok0015/matrix-portfolio#readme",
+  "devDependencies": {
+    "http-server": "^14.1.1"
+  }
+}
